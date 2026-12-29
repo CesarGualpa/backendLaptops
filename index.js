@@ -27,6 +27,71 @@ app.post("/laptops", (req, res) => {
     res.json(laptopCreada);
 });
 
+ // Servicio GET: Recuperar una laptop por ID
+app.get("/laptops/:id", (req, res) => {
+
+    // Recuperar el ID recibido en la URL
+    const id = parseInt(req.params.id);
+
+    // Crear una laptop con información fija
+    const laptop = {
+        id: id,
+        marca: "HP",
+        procesador: "Intel Core i7",
+        memoria: "16 GB",
+        disco: "512 GB SSD"
+    };
+
+    // Devolver el objeto en formato JSON
+    res.json(laptop);
+});
+
+// Servicio GET: Recuperar todas las laptops
+app.get("/laptops", (req, res) => {
+
+    // Arreglo con cinco laptops
+    const laptops = [
+        {
+            id: 100,
+            marca: "Lenovo",
+            procesador: "Intel Core i5",
+            memoria: "16 GB",
+            disco: "1 TB"
+        },
+        {
+            id: 101,
+            marca: "HP",
+            procesador: "Intel Core i7",
+            memoria: "8 GB",
+            disco: "512 GB SSD"
+        },
+        {
+            id: 102,
+            marca: "Dell",
+            procesador: "Intel Core i3",
+            memoria: "8 GB",
+            disco: "256 GB SSD"
+        },
+        {
+            id: 103,
+            marca: "Asus",
+            procesador: "AMD Ryzen 5",
+            memoria: "16 GB",
+            disco: "512 GB SSD"
+        },
+        {
+            id: 104,
+            marca: "Acer",
+            procesador: "AMD Ryzen 7",
+            memoria: "32 GB",
+            disco: "1 TB SSD"
+        }
+    ];
+
+    // Devolver el arreglo en formato JSON
+    res.json(laptops);
+});
+
 // Iniciar el servidor
 app.listen(PUERTO, () => {
     console.log("Servidor iniciado en el puerto " + PUERTO);
