@@ -92,6 +92,22 @@ app.get("/laptops", (req, res) => {
     res.json(laptops);
 });
 
+// Servicio PUT: Actualizar una laptop
+app.put("/laptops/:id", (req, res) => {
+
+    // Recuperar el ID recibido desde la URL
+    const id = parseInt(req.params.id);
+
+    // Mostrar el ID en la consola
+    console.log("ID de laptop a actualizar:", id);
+
+    // Recuperar el objeto JSON enviado en el Body
+    const laptop = req.body;
+
+    // Devolver el mismo objeto recibido
+    res.json(laptop);
+});
+
 // Iniciar el servidor
 app.listen(PUERTO, () => {
     console.log("Servidor iniciado en el puerto " + PUERTO);
