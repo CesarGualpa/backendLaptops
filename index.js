@@ -108,6 +108,19 @@ app.put("/laptops/:id", (req, res) => {
     res.json(laptop);
 });
 
+// Servicio DELETE: Eliminar una laptop
+app.delete("/laptops/:id", (req, res) => {
+
+    // Recuperar el ID recibido desde la URL
+    const id = parseInt(req.params.id);
+
+    // Mostrar el ID en la consola
+    console.log("ID de laptop a eliminar:", id);
+
+    // Responder HTTP 200 sin contenido
+    res.status(200).end();
+});
+
 // Iniciar el servidor
 app.listen(PUERTO, () => {
     console.log("Servidor iniciado en el puerto " + PUERTO);
